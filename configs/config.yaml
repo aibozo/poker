@@ -1,0 +1,12 @@
+# Base Hydra configuration entrypoint.
+defaults:
+  - env: holdem6max
+  - training: deep_cfr_dry_run
+  - infra: local_workstation
+  - eval: smoke
+  - _self_
+
+seed: 42
+run_id: "dev"
+log_dir: "logs/${now:%Y%m%d}_${now:%H%M%S}_${run_id}"
+checkpoint_dir: "checkpoints/${run_id}"

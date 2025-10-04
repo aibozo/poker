@@ -1,0 +1,21 @@
+# Environment configuration for 6-max No-Limit Hold'em engine.
+name: holdem6max
+max_players: 6
+stack_size: 200  # big blinds
+small_blind: 1
+big_blind: 2
+ante: 0
+rng_seed: ${seed}
+shuffle_deterministic: false
+observation:
+  public_features: [board, pot, bets, position]
+  private_features: [hole_cards]
+  encoding: tensor
+  version: v0
+abstraction:
+  enabled: false
+  bucket_strategy: null
+  bet_sizing: [2, 5, 10, all_in]
+validation:
+  cross_reference: open_spiel
+  hand_samples: 1000

@@ -1,0 +1,27 @@
+name: leduc_native_smoke
+exploitability:
+  enabled: true
+  max_iterations: 200
+  abstraction: leduc_native
+  solver:
+    name: mccfr
+    backend: native
+    sampling: external
+    average_type: simple
+    seed: 1234
+    game: leduc_poker
+    cache:
+      enabled: true
+      path: logs/cache/leduc_native_smoke
+    batched_best_response:
+      enabled: true
+      batch_size: 256
+  progress_interval: 20
+  resources:
+    cpu_threads: 4
+    omp_threads: 4
+    max_memory_gb: 8
+    progress_log_interval_sec: 5
+reporting:
+  markdown: false
+  tensorboard: false

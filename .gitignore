@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments & uv artifacts
+.venv
+.uv
+.uv-cache
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Runtime artifacts
+logs/
+checkpoints/
+data/
+outputs/
+tmp/
+tmp_logs/
+tmp_replay/
+
+# Native cache scratch space
+debug_cache*/
+native_parity_debug*/
+
+# Local configuration
+.env

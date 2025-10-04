@@ -1,0 +1,88 @@
+[project]
+name = "poker-agent"
+version = "0.1.0"
+description = "Superhuman 6-max No-Limit Hold'em agent with Deep CFR and ReBeL pipelines"
+readme = "README.md"
+authors = [
+    { name = "Riley Kramer", email = "rileykramer88@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.2.0",
+    "hydra-core>=1.3",
+    "ray[default]>=2.9",
+    "pydantic>=2.6",
+    "typer>=0.9",
+    "rich>=13.7",
+    "tensorboard>=2.16",
+    "pyyaml>=6.0",
+    "pandas>=2.1",
+    "lmdb>=1.4",
+    "pyarrow>=15.0",
+    "scipy>=1.11"
+]
+
+[project.optional-dependencies]
+validation = [
+    "open_spiel>=1.5.1"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.1",
+    "pytest-asyncio>=0.23",
+    "hypothesis>=6.98",
+    "black>=24.4.2",
+    "isort>=5.13.2",
+    "flake8>=7.0.0",
+    "mypy>=1.9.0",
+    "pre-commit>=3.7",
+    "types-pyyaml>=6.0.12",
+    "types-setuptools",
+    "types-protobuf",
+    "pytest-cov>=4.1",
+    "pybind11>=2.12"
+]
+validation = [
+    "open_spiel>=1.5.1"
+]
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["poker_agent", "env", "infra", "models", "training", "evaluation"]
+
+[tool.flake8]
+max-line-length = 100
+extend-ignore = ["E203", "W503"]
+per-file-ignores = {}
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+ignore_missing_imports = true
+strict_optional = true
+show_error_codes = true
+plugins = []
+
+[tool.pytest.ini_options]
+minversion = "8.1"
+addopts = "-ra --strict-markers --disable-warnings"
+testpaths = ["tests"]
+asyncio_mode = "strict"
+markers = [
+    "slow: marks tests as slow",
+    "soak: long running soak tests",
+    "integration: integration level tests"
+]

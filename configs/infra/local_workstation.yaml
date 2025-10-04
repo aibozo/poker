@@ -1,0 +1,20 @@
+# Local workstation resource profile (AMD 7950X + RTX 3090).
+name: local_workstation
+python: ">=3.10,<3.13"
+actors:
+  backend: ray
+  num_actors: 32
+  vectorized_tables: 4
+  cpu_affinity: true
+  niceness: 10
+learner:
+  device: cuda
+  gpu_id: 0
+  precision: bf16
+  gradient_accumulation_steps: 1
+replay:
+  shards: 8
+  path: data/replay/dev
+monitoring:
+  interval_seconds: 30
+  report_metrics: [queue_latency_ms, gpu_utilization, actor_throughput]

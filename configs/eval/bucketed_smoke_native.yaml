@@ -1,0 +1,42 @@
+# NOTE: Native bucketed exploitability is still blocked on Stage-2 optimisations.
+# Expect multi-hour runs / MemoryError until LMDB streaming + traversal pruning land.
+name: bucketed_cfr_smoke
+exploitability:
+  enabled: true
+  max_iterations: 40
+  abstraction: bucketed_smoke_3max
+  solver:
+    name: mccfr
+    backend: native
+    sampling: external
+    average_type: simple
+    seed: 20250930
+    game: universal_poker
+    params:
+      betting: nolimit
+      numPlayers: 3
+      numRounds: 4
+      blind: "1 2 0"
+      stack: "60 60 60"
+      firstPlayer: "1 1 1"
+      maxRaises: "3 3 2 2"
+      numSuits: 3
+      numRanks: 7
+      numHoleCards: 2
+      numBoardCards: "0 3 1 0"
+      raiseSize: "0 0 0 0"
+    cache:
+      enabled: true
+      path: logs/cache/bucketed_smoke_native
+    batched_best_response:
+      enabled: true
+      batch_size: 512
+  progress_interval: 5
+  resources:
+    cpu_threads: 16
+    omp_threads: 16
+    max_memory_gb: 48
+    progress_log_interval_sec: 10
+reporting:
+  markdown: false
+  tensorboard: false

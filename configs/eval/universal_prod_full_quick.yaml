@@ -1,0 +1,51 @@
+name: universal_prod_full_quick
+exploitability:
+  enabled: true
+  max_iterations: 1
+  abstraction: prod_full
+  solver:
+    name: mccfr
+    backend: native
+    sampling: external
+    average_type: simple
+    seed: 20251002
+    game: universal_poker
+    params:
+      betting: nolimit
+      bettingAbstraction: fcpa
+      numPlayers: 2
+      numRounds: 2
+      blind: "1 2"
+      stack: "24 24"
+      firstPlayer: "1 1"
+      maxRaises: "0 0"
+      numSuits: 4
+      numRanks: 13
+      numHoleCards: 2
+      numBoardCards: "0 5"
+    cache:
+      enabled: false
+    batched_best_response:
+      enabled: true
+      batch_size: 64
+      chunk_limit: 256
+      num_threads: 4
+      target_batch_size: 256
+      min_queue_depth: 16
+      max_queue_depth: 64
+      memory_watermark: 0.7
+      max_queue_wait_ms: 0.25
+      scheduler_tick_ms: 0.5
+      max_subtree_depth: 4
+      reduction_threshold: 512
+      cache_namespace: br_prod_full
+  progress_interval: 1
+  resources:
+    cpu_threads: 4
+    omp_threads: 4
+    max_memory_gb: 48
+    progress_log_interval_sec: 10
+    cpu_util_threshold: 0.7
+reporting:
+  markdown: false
+  tensorboard: false

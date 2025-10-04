@@ -1,0 +1,14 @@
+# Smoke test evaluation harness.
+name: smoke
+exploitability:
+  enabled: true
+  max_iterations: 50
+  abstraction: toy_heads_up
+  solver:
+    name: decay
+league:
+  enabled: false
+  opponents: []
+reporting:
+  markdown: true
+  tensorboard: false

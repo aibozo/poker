@@ -1,0 +1,50 @@
+name: universal_dev_small_quick
+exploitability:
+  enabled: true
+  max_iterations: 1
+  abstraction: dev_small
+  solver:
+    name: mccfr
+    backend: native
+    sampling: external
+    average_type: simple
+    seed: 20251002
+    game: universal_poker
+    params:
+      betting: nolimit
+      bettingAbstraction: fcpa
+      numPlayers: 2
+      numRounds: 2
+      blind: "1 2"
+      stack: "24 24"
+      firstPlayer: "1 1"
+      maxRaises: "0 0"
+      numSuits: 2
+      numRanks: 3
+      numHoleCards: 2
+      numBoardCards: "0 2"
+    cache:
+      enabled: false
+    batched_best_response:
+      enabled: true
+      batch_size: 32
+      chunk_limit: 128
+      num_threads: 2
+      target_batch_size: 16
+      min_queue_depth: 8
+      max_queue_depth: 32
+      memory_watermark: 0.6
+      max_queue_wait_ms: 0.1
+      scheduler_tick_ms: 0.5
+      max_subtree_depth: 3
+      cache_namespace: br_dev_small
+  progress_interval: 1
+  resources:
+    cpu_threads: 2
+    omp_threads: 2
+    max_memory_gb: 6
+    progress_log_interval_sec: 5
+    cpu_util_threshold: 0.5
+reporting:
+  markdown: false
+  tensorboard: false

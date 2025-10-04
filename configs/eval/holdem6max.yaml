@@ -1,0 +1,21 @@
+# NOTE: Legacy OpenSpiel tabular CFR; keep disabled (runtime explodes on 6-max).
+name: holdem6max
+exploitability:
+  enabled: true
+  max_iterations: 2000
+  abstraction: universal_holdem
+  solver:
+    name: open_spiel_cfr
+    game: universal_poker
+    params:
+      game: holdem
+      players: "2"
+      stack: "200"
+      blind: "1"
+      betting: fullgame
+league:
+  enabled: false
+  opponents: []
+reporting:
+  markdown: true
+  tensorboard: false

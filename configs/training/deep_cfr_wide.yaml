@@ -1,0 +1,67 @@
+# Wide-network Deep CFR configuration for CUDA profiling.
+name: deep_cfr_wide
+trainer: deep_cfr
+iterations: 3
+traversals_per_iteration: 8
+mini_batch_size: 64
+actor:
+  num_actors: 1
+  num_envs: 1
+  vectorized_tables: 1
+  per_actor_batches: 1
+  cpu_affinity: false
+  niceness: null
+  seed: ${seed}
+  traverser_max_depth: 2
+ray:
+  local_mode: true
+  num_cpus: 2
+  namespace: deep_cfr_wide
+  log_to_driver: false
+replay:
+  path: tmp_replay/deep_cfr
+  queue_max: 256
+  stage: deep_cfr
+  map_size: 268435456
+  per_run_subdir: true
+learner:
+  device: cuda
+  sample_batch_size: 16
+  learning_rate: 1e-4
+  advantage_learning_rate: null
+  value_learning_rate: null
+  max_grad_norm: 1.0
+  gradient_steps_per_iteration: 8
+  learning_rate_decay: 0.95
+  advantage_network:
+    public_dim: 122
+    private_dim: 180
+    action_dim: 32
+    streets:
+      - PREFLOP
+      - FLOP
+      - TURN
+      - RIVER
+    trunk:
+      hidden_dim: 3072
+      num_input_layers: 3
+      num_residual_blocks: 10
+      dropout: 0.1
+  value_network:
+    public_dim: 122
+    private_dim: 180
+    trunk:
+      hidden_dim: 2304
+      num_input_layers: 3
+      num_residual_blocks: 8
+      dropout: 0.1
+logging:
+  code_refs:
+    - src/infra/runtime/actors.py
+    - src/infra/runtime/learner_client.py
+    - src/training/loops/deep_cfr.py
+  next_steps:
+    - "Evaluate regret trend on toy game"
+curriculum_gates:
+  max_mean_abs_regret: 10.0
+  min_policy_entropy: 0.05

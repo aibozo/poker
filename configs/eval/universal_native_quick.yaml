@@ -1,0 +1,46 @@
+# NOTE: Full-tree universal poker currently takes 6–10h per exploitability call.
+# Use only after Stage-2 optimisation tasks (LMDB streaming & traversal pruning) land.
+name: universal_native_quick
+exploitability:
+  enabled: true
+  max_iterations: 2
+  abstraction: universal_quick
+  solver:
+    name: mccfr
+    backend: native
+    sampling: external
+    average_type: simple
+    seed: 20251001
+    game: universal_poker
+    params:
+      betting: nolimit
+      numPlayers: 2
+      numRounds: 2
+      blind: "1 2"
+      stack: "40 40"
+      firstPlayer: "1 1"
+      maxRaises: "2 2"
+      numSuits: 2
+      numRanks: 5
+      numHoleCards: 2
+      numBoardCards: "0 3"
+      raiseSize: "0 0"
+    cache:
+      enabled: false
+    batched_best_response:
+      enabled: true
+      batch_size: 128
+      num_threads: 4
+      memory_watermark: 0.7
+      max_queue_wait_ms: 1.0
+      max_subtree_depth: 4
+      cache_namespace: br_quick
+  progress_interval: 1
+  resources:
+    cpu_threads: 8
+    omp_threads: 8
+    max_memory_gb: 16
+    progress_log_interval_sec: 5
+reporting:
+  markdown: false
+  tensorboard: false

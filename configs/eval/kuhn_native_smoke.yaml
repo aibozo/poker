@@ -1,0 +1,27 @@
+name: kuhn_native_smoke
+exploitability:
+  enabled: true
+  max_iterations: 500
+  abstraction: toy_heads_up
+  solver:
+    name: mccfr
+    backend: native
+    sampling: external
+    average_type: simple
+    seed: 314
+    game: kuhn_poker
+    cache:
+      enabled: true
+      path: logs/cache/kuhn_native_smoke
+    batched_best_response:
+      enabled: true
+      batch_size: 128
+  progress_interval: 50
+  resources:
+    cpu_threads: 2
+    omp_threads: 2
+    max_memory_gb: 2
+    progress_log_interval_sec: 5
+reporting:
+  markdown: false
+  tensorboard: false

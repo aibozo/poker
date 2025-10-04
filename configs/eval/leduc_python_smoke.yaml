@@ -1,0 +1,21 @@
+name: leduc_python_smoke
+exploitability:
+  enabled: true
+  max_iterations: 200
+  abstraction: leduc_python
+  solver:
+    name: mccfr
+    backend: python
+    sampling: external
+    average_type: simple
+    seed: 1234
+    game: leduc_poker
+  progress_interval: 20
+  resources:
+    cpu_threads: 4
+    omp_threads: 4
+    max_memory_gb: 8
+    progress_log_interval_sec: 5
+reporting:
+  markdown: false
+  tensorboard: false
